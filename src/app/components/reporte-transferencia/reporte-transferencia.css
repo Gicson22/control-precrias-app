@@ -1,0 +1,805 @@
+@import url('https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&display=swap');
+
+:host {
+  /* Variables Oficiales Omarsa - Corregidas a Rojo Real */
+  --omarsa-red: #d32f2f;
+  --omarsa-red-hover: #b9030e;
+  --bg-dark: #0f172a;
+  --bg-light: #f8fafc;
+  
+  display: block;
+  font-family: 'Roboto', system-ui, -apple-system, sans-serif !important;
+}
+
+/* Forzado de fuente limpia para absolutamente todos los elementos internos */
+:host *, :host *::before, :host *::after, input, button, table, th, td {
+  font-family: 'Roboto', system-ui, -apple-system, sans-serif !important;
+  box-sizing: border-box;
+}
+
+/* Tarjeta Principal con Marca de Agua de Fondo */
+.reporte-card {
+  position: relative;
+  overflow: hidden; /* Evita desbordamiento de la imagen */
+  max-width: 950px;
+  margin: 0 auto;
+  background: #ffffff;
+  border-radius: 8px;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+  padding: 24px;
+  color: #0f172a;
+}
+
+/* MARCA DE AGUA (CAMARÓN / OMARSA) */
+.reporte-card::before {
+  content: "";
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 500px;
+  height: 500px;
+  background-image: url('/img/omarsa.png');
+  background-repeat: no-repeat;
+  background-position: center;
+  background-size: contain;
+  opacity: 0.08; /* Suavizada ligeramente para legibilidad */
+  pointer-events: none;
+  z-index: 0;
+}
+
+/* Asegurar que el contenido renderice sobre la marca de agua */
+.reporte-card > * {
+  position: relative;
+  z-index: 1;
+}
+
+/* 1. ENCABEZADO */
+.header-red {
+  background: var(--omarsa-red);
+  color: #ffffff;
+  padding: 14px 20px;
+  border-radius: 6px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 20px;
+}
+
+/* Botón Historial integrado en el header rojo */
+.header-red .btn-historial {
+  background: rgba(255, 255, 255, 0.15);
+  color: #ffffff;
+  border: 1px solid rgba(255, 255, 255, 0.35);
+  padding: 6px 14px;
+  border-radius: 20px; /* Bordes redondeados tipo pill */
+  font-size: 0.82rem;
+  font-weight: 600;
+  cursor: pointer;
+  backdrop-filter: blur(4px);
+  transition: all 0.2s ease;
+}
+
+.header-red .btn-historial:hover {
+  background: rgba(255, 255, 255, 0.3);
+  border-color: #ffffff;
+}
+
+.title {
+  margin: 0;
+  font-size: 1.35rem;
+  font-weight: 700;
+  letter-spacing: 0.5px;
+}
+
+.subtitle {
+  margin: 2px 0 0 0;
+  font-size: 0.78rem;
+  opacity: 0.9;
+  letter-spacing: 0.5px;
+}
+
+.badge {
+  border: 1px solid rgba(255, 255, 255, 0.6);
+  padding: 6px 12px;
+  border-radius: 4px;
+  font-weight: 700;
+  font-size: 0.72rem;
+  letter-spacing: 0.5px;
+}
+
+/* 2. CONFIGURACIÓN INICIAL & METADATOS */
+.setup-box {
+  background: #f8fafc;
+  border: 1px solid #cbd5e1;
+  border-radius: 8px;
+  padding: 20px;
+  margin-bottom: 20px;
+}
+
+.setup-box h2 {
+  margin-top: 0;
+  font-size: 1rem;
+  color: #0f172a;
+  margin-bottom: 12px;
+}
+
+.setup-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 12px;
+  margin-bottom: 16px;
+}
+
+.setup-grid label {
+  font-size: 0.8rem;
+  font-weight: 700;
+  color: #334155;
+  display: block;
+  margin-bottom: 4px;
+}
+
+.setup-grid input {
+  width: 100%;
+  padding: 8px 10px;
+  border: 1px solid #cbd5e1;
+  border-radius: 4px;
+  font-size: 0.88rem;
+}
+
+.metadata-box {
+  background: #f8fafc;
+  border: 1px solid #cbd5e1;
+  border-radius: 8px;
+  padding: 14px 20px;
+  margin-bottom: 20px;
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.meta-col p {
+  margin: 4px 0;
+  font-size: 0.88rem;
+  color: #0f172a;
+}
+
+/* 3. CONTADOR DE LIBRAS EN TIEMPO REAL */
+.contador-container {
+  /* background: #f1f5f9; */
+  background: #0f172a;
+  color: #0f172a;
+  padding: 16px;
+  border-radius: 8px;
+  text-align: center;
+  margin-bottom: 20px;
+  border: 1px solid #cbd5e1;
+  transition: all 0.3s ease;
+}
+
+.contador-container.alcanzado {
+  background: #ecfdf5;
+  border-color: #10b981;
+}
+
+.contador-label {
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 1px;
+  /* color: #475569; */
+  color: #94a3b8;
+}
+
+.contador-numero {
+  font-size: 2.2rem;
+  font-weight: 800;
+  color: #0284c7;
+  margin: 4px 0;
+}
+
+.contador-container.alcanzado .contador-numero {
+  color: #16a34a;
+}
+
+.corte-max {
+  font-size: 1.1rem;
+  color: #475569;
+  font-weight: 600;
+}
+
+.alerta-corte {
+  margin-top: 8px;
+  font-size: 0.85rem;
+  color: #155724;
+  background-color: #d4edda;
+  padding: 8px 12px;
+  border-radius: 4px;
+  font-weight: 700;
+}
+
+/* 4. PANEL DE CAPTURA / INGRESO */
+.panel-captura {
+  display: flex;
+  gap: 20px;
+  background: #f8fafc;
+  padding: 16px;
+  border-radius: 8px;
+  margin-bottom: 24px;
+  border: 1px solid #cbd5e1;
+}
+
+.seccion-ingreso {
+  flex: 1;
+}
+
+.seccion-ingreso h3 {
+  margin: 0 0 10px 0;
+  font-size: 0.82rem;
+  font-weight: 700;
+  color: #334155;
+  text-transform: uppercase;
+}
+
+.border-left {
+  border-left: 2px solid #cbd5e1;
+  padding-left: 20px;
+}
+
+/* Alineación en Grid para controlar distribución y espacio fijo */
+.flex-row {
+  display: grid;
+  align-items: center;
+  gap: 8px;
+  width: 100%;
+}
+
+.flex-row input {
+  width: 100%;
+  padding: 8px 10px;
+  border: 1px solid #cbd5e1;
+  border-radius: 4px;
+  font-size: 0.9rem;
+  background-color: #ffffff;
+}
+
+/* Sección 1 (Pesaje de Balde): Input flex para llenar espacio + 2 columnas de ancho fijo */
+.seccion-ingreso:not(.border-left) .flex-row {
+  grid-template-columns: 1fr max-content 110px;
+}
+
+/* En la Sección 1 removemos el max-width viejo */
+.seccion-ingreso:not(.border-left) .flex-row input {
+  max-width: none;
+  width: 100%;
+}
+
+/* Sección 2 (Gramera): Inputs que se reparten 50/50 + Botón fijo */
+.border-left .flex-row {
+  grid-template-columns: 1fr 1fr max-content;
+}
+
+.flex-row input {
+  width: 100%;
+  padding: 8px 10px;
+  border: 1px solid #cbd5e1;
+  border-radius: 4px;
+  font-size: 0.9rem;
+  background-color: #ffffff;
+}
+
+.flex-row input:focus {
+  outline: none;
+  border-color: #0284c7;
+  box-shadow: 0 0 0 2px rgba(2, 132, 199, 0.15);
+}
+
+/* 5. BOTONES */
+.btn-start, .btn-balde, .btn-corte, .btn-undo {
+  border: none;
+  border-radius: 4px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background-color 0.2s ease;
+  font-size: 0.88rem;
+  white-space: nowrap; /* Evita quiebre de texto */
+  flex-shrink: 0;       /* Evita que los botones se achiquen o deformen */
+}
+
+.btn-start {
+  background: var(--omarsa-red);
+  color: #ffffff;
+  padding: 10px 20px;
+}
+
+.btn-start:hover {
+  background: var(--omarsa-red-hover);
+}
+
+.btn-balde {
+  background: #0284c7;
+  color: #ffffff;
+  padding: 8px 16px;
+}
+
+.btn-balde:hover {
+  background: #0369a1;
+}
+
+.btn-corte {
+  background: #16a34a;
+  color: #ffffff;
+  padding: 8px 16px;
+}
+
+.btn-corte:hover {
+  background: #15803d;
+}
+
+.btn-undo {
+  background-color: #e2e8f0;
+  color: #4a5568;
+  border: 1px solid #cbd5e0;
+  padding: 8px 12px;
+}
+
+.btn-undo:hover {
+  background-color: #cbd5e0;
+}
+
+/* 6. TABLA DE DATOS */
+.section-title {
+  color: #0f172a;
+  font-size: 0.92rem;
+  font-weight: 700;
+  margin-bottom: 12px;
+  text-transform: uppercase;
+  border-left: 4px solid var(--omarsa-red);
+  padding-left: 8px;
+  letter-spacing: 0.3px;
+}
+
+.data-table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-bottom: 20px;
+  font-size: 0.88rem;
+}
+
+.data-table th {
+  background: #0f172a;
+  color: #ffffff;
+  padding: 10px;
+  text-align: center;
+  font-weight: 700;
+  font-size: 0.78rem;
+  letter-spacing: 0.3px;
+  border: 1px solid #0f172a;
+}
+
+.data-table td {
+  padding: 9px 10px;
+  border: 1px solid #cbd5e1;
+  text-align: center;
+}
+
+.data-table tbody tr:nth-child(even) {
+  background-color: #f8fafc;
+}
+
+.font-bold {
+  font-weight: 700;
+}
+
+.highlight {
+  font-weight: 700;
+  color: #0f172a;
+}
+
+.total-col {
+  font-weight: 700;
+  color: #0f172a;
+}
+
+/* 7. RESUMEN FINAL */
+.summary-box {
+  background: #f0f9ff;
+  border: 1px solid #bae6fd;
+  border-radius: 6px;
+  padding: 16px 20px;
+}
+
+.summary-top {
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.9rem;
+  margin-bottom: 8px;
+  color: #0369a1;
+}
+
+.summary-main {
+  font-size: 1.05rem;
+  font-weight: 700;
+  color: #0c4a6e;
+}
+
+.summary-main span {
+  color: #0284c7;
+  font-size: 1.3rem;
+  margin-left: 4px;
+}
+
+/* METRICAS DE POBLACIÓN OBJETIVO */
+.poblacion-box {
+  background: #f8fafc;
+  border: 1px solid #cbd5e1;
+  border-left: 5px solid var(--omarsa-red);
+  border-radius: 6px;
+  padding: 14px 18px;
+  margin-bottom: 20px;
+}
+
+.poblacion-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: #334155;
+  letter-spacing: 0.5px;
+  margin-bottom: 10px;
+  border-bottom: 1px dashed #cbd5e1;
+  padding-bottom: 6px;
+}
+
+.poblacion-formula {
+  font-weight: 500;
+  color: #475569;
+  font-size: 0.75rem;
+}
+
+.poblacion-metrics {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.metric-item {
+  display: flex;
+  flex-direction: column;
+}
+
+.metric-label {
+  font-size: 0.75rem;
+  color: #475569;
+  font-weight: 600;
+}
+
+.metric-value {
+  font-size: 1.15rem;
+  font-weight: 700;
+  color: #0f172a;
+}
+
+.metric-value.target {
+  color: #0284c7;
+}
+
+.metric-value.actual {
+  color: #16a34a;
+}
+
+.badge-porcentaje {
+  background: #e2e8f0;
+  color: #0f172a;
+  padding: 2px 8px;
+  border-radius: 4px;
+  font-size: 0.95rem !important;
+  font-weight: 700;
+  text-align: center;
+}
+
+.badge-porcentaje.completado {
+  background: #dcfce7;
+  color: #15803d;
+}
+
+/* Ocultar elementos en impresión */
+@media print {
+  .no-print, .setup-box, .panel-captura, .contador-container {
+    display: none !important;
+  }
+  .reporte-card {
+    box-shadow: none;
+    padding: 0;
+  }
+  .reporte-card::before {
+    opacity: 0.025;
+  }
+}
+
+/* Contenedor principal alineado horizontalmente */
+.header-brand {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.shrimp-logo {
+  height: 38px;
+  width: auto;
+  object-fit: contain;
+  filter: brightness(0) invert(1);
+}
+
+.header-titles {
+  display: flex;
+  flex-direction: column;
+}
+
+.header-titles .title {
+  color: #ffffff;
+  font-size: 1.2rem;
+  font-weight: 800;
+  margin: 0;
+  line-height: 1.1;
+  letter-spacing: 0.5px;
+}
+
+.header-titles .subtitle {
+  color: #ffffff;
+  font-size: 0.75rem;
+  font-weight: 600;
+  margin: 2px 0 0 0;
+  letter-spacing: 0.5px;
+  opacity: 0.9;
+}
+
+/* PIE DE PÁGINA Y FIRMAS */
+.footer-firmas {
+  margin-top: 40px;
+  padding-top: 10px;
+}
+
+.firmas-grid {
+  display: flex;
+  justify-content: space-around;
+  gap: 40px;
+  margin-bottom: 24px;
+}
+
+.firma-col {
+  flex: 1;
+  max-width: 250px;
+  text-align: center;
+}
+
+.linea-firma {
+  border-bottom: 1px solid #cbd5e1;
+  margin-bottom: 8px;
+  height: 40px; /* Espacio para la firma manuscrita/digital */
+}
+
+.firma-label {
+  font-size: 0.8rem;
+  color: #64748b;
+  font-weight: 500;
+  margin: 0;
+}
+
+.footer-divider {
+  border: none;
+  border-top: 1px solid #cbd5e1;
+  margin: 16px 0 12px 0;
+}
+
+.leyenda-footer {
+  text-align: center;
+  font-size: 0.75rem;
+  color: #64748b;
+  line-height: 1.4;
+  margin: 0;
+  font-weight: 400;
+}
+
+.section-header-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 12px;
+}
+
+/* Quita el margin-bottom del h2 para evitar desajustes verticales */
+.section-header-row .section-title {
+  margin-bottom: 0;
+}
+
+/* Botón estilizado */
+.btn-pdf {
+  background-color: #0284c7;
+  color: #ffffff;
+  border: none;
+  padding: 8px 16px;
+  border-radius: 6px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+
+/* Botones de acción */
+.btn-historial {
+  background-color: #ffffff;
+  color: #1a365d;
+  border: 1px solid #cbd5e0;
+  padding: 6px 12px;
+  border-radius: 6px;
+  font-weight: bold;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+
+.btn-historial:hover {
+  background-color: #edf2f7;
+}
+
+.btn-undo {
+  background-color: #e2e8f0;
+  color: #4a5568;
+  border: none;
+  padding: 8px 12px;
+  border-radius: 4px;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+.btn-finish {
+  background-color: #c53030;
+  color: white;
+  border: none;
+  padding: 8px 14px;
+  border-radius: 4px;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+.btn-finish:hover {
+  background-color: #9b2c2c;
+}
+
+/* Estructura del Modal */
+.modal-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  background: rgba(0, 0, 0, 0.5);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 1000;
+}
+
+.modal-content {
+  background: white;
+  width: 90%;
+  max-width: 800px;
+  max-height: 85vh;
+  border-radius: 8px;
+  display: flex;
+  flex-direction: column;
+  box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+  overflow: hidden;
+}
+
+/* Header del Modal unificado con la paleta principal */
+.modal-header {
+  padding: 16px 20px;
+  background: #0f172a; /* Mismo color oscuro de tus tablas */
+  color: #ffffff;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.modal-header h2 {
+  margin: 0;
+  font-size: 1.2rem;
+}
+
+.btn-close {
+  background: transparent;
+  border: none;
+  color: white;
+  font-size: 1.2rem;
+  cursor: pointer;
+}
+
+.modal-body {
+  padding: 20px;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.empty-historial {
+  text-align: center;
+  color: #718096;
+  padding: 30px;
+}
+
+/* Mejora de las Cards del Historial */
+.historial-card {
+  border: 1px solid #cbd5e1;
+  border-radius: 8px;
+  padding: 16px;
+  background: #ffffff; /* Fondo blanco para hacer contraste con el fondo del modal */
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.04);
+}
+
+.historial-card-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-bottom: 1px solid #c5cfdd;
+  padding-bottom: 8px;
+  margin-bottom: 8px;
+}
+
+/* Destacar las métricas clave */
+.historial-card .destacado {
+  color: #0284c7; /* Azul corporativo para los números/totales importantes */
+  font-weight: 700;
+}
+
+.rutas {
+  font-size: 1.1rem;
+  color: #2b6cb0;
+}
+
+/* Badge de fecha con mejor contraste */
+.fecha-badge {
+  font-size: 0.78rem;
+  background: #e2e8f0;
+  color: #334155; /* Texto más oscuro para legibilidad */
+  padding: 3px 8px;
+  border-radius: 4px;
+  font-weight: 500;
+  margin-left: 10px;
+}
+
+.btn-del-item {
+  background: #fef2f2;
+  color: #991b1b;
+  border: 1px solid #fecaca;
+  padding: 4px 10px;
+  border-radius: 4px;
+  cursor: pointer;
+  font-size: 0.8rem;
+  font-weight: 700;
+  transition: all 0.2s ease;
+}
+
+.btn-del-item:hover {
+  background: #fee2e2;
+  color: #7f1d1d;
+}
+
+.historial-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 8px;
+  font-size: 0.9rem;
+}
+
+.historial-grid p {
+  margin: 0;
+}
+
+.destacado {
+  font-weight: bold;
+  color: #2d3748;
+}
