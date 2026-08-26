@@ -1,5 +1,5 @@
 <div class="reporte-card">
-  <div class="header-red">
+  <!-- <div class="header-red">
     <div class="header-brand">
       <img src="/img/camaron_omarsa.png" alt="Omarsa" style="height: 35px; brightness: 0 invert(1);" />
       <div class="header-titles">
@@ -12,6 +12,33 @@
         📋 Historial ({{ service.historialTransferencias().length }})
       </button>
       <img src="/img/omarsa.png" alt="Omarsa" style="height: 65px; brightness: 0 invert(1);" />
+      <span class="badge">REPORTE DE CAMPO</span>
+    </div>
+  </div> -->
+
+  <div class="header-red">
+    <!-- LADO IZQUIERDO: Logos y Títulos agrupados -->
+    <div class="header-brand">
+      <!-- <img src="/img/camaron_omarsa.png" alt="Camarón Omarsa" class="header-logo shrimp" /> -->
+      <div class="logo-box">
+        <img src="/img/camaron_omarsa.png" alt="Camarón" class="img-camaron" />
+      </div>
+      <div class="logo-sun-box">
+        <img src="/img/omarsa.png" alt="Omarsa" class="img-sol" />
+      </div>
+      <!-- <img src="/img/omarsa.png" alt="Omarsa" class="header-logo brand" /> -->
+  
+      <div class="header-titles">
+        <h1 class="title">GRUPO OMARSA SA</h1>
+        <p class="subtitle">CONTROL DE TRANSFERENCIA DE PRECRÍAS</p>
+      </div>
+    </div>
+  
+    <!-- LADO DERECHO: Acciones y Badge -->
+    <div class="header-actions">
+      <button type="button" class="btn-historial no-print" (click)="abrirHistorial()">
+        📋 Historial ({{ service.historialTransferencias().length }})
+      </button>
       <span class="badge">REPORTE DE CAMPO</span>
     </div>
   </div>
