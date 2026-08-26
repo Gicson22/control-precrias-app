@@ -150,6 +150,13 @@ export class ReporteTransferencia implements OnInit {
       return;
     }
 
+    // 2. Validar que existan libras acumuladas para procesar el corte
+    const acumuladoActual = this.service.librasAcumuladasCorteActual();
+    if (acumuladoActual <= 0) {
+      Swal.fire('Sin Libras Disponibles', 'Debes ingresar al menos un pesaje de balde antes de guardar un corte.', 'warning');
+      return;
+    }
+
     this.service.guardarCorteMuestreado(Number(this.pesoGrams), Number(this.cantAnimMuestra));
     this.pesoGrams = null;
     this.cantAnimMuestra = null;

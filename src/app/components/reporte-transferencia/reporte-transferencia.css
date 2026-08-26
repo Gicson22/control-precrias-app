@@ -803,3 +803,137 @@
   font-weight: bold;
   color: #2d3748;
 }
+
+/* ==========================================
+   AJUSTES RESPONSIVE PARA DISPOSITIVOS MÓVILES
+   ========================================== */
+@media (max-width: 768px) {
+  /* 1. Prevenir scroll horizontal general y ajustar márgenes de la tarjeta */
+  .reporte-card {
+    padding: 12px !important;
+    margin: 0 !important;
+    width: 100% !important;
+    max-width: 100vw !important;
+    border-radius: 0 !important;
+    box-shadow: none !important;
+  }
+
+  /* 2. Header adaptable */
+  .header-red {
+    flex-direction: column !important;
+    align-items: flex-start !important;
+    gap: 12px !important;
+    padding: 12px !important;
+  }
+
+  .header-brand {
+    width: 100%;
+  }
+
+  .header-red > div:last-child {
+    width: 100%;
+    justify-content: space-between !important;
+    flex-wrap: wrap;
+  }
+
+  /* 3. Ajuste de Formulario Inicial y Metadatos */
+  .setup-grid {
+    grid-template-columns: 1fr !important; /* Formulario en una sola columna */
+  }
+
+  .metadata-box {
+    flex-direction: column !important;
+    padding: 12px !important;
+    gap: 6px !important;
+  }
+
+  /* 4. Panel de Población Objetivo y Métricas */
+  /* 4. Panel de Población Objetivo y Métricas */
+  .poblacion-header {
+    flex-direction: column !important;
+    align-items: flex-start !important;
+    gap: 4px !important;
+  }
+
+  .poblacion-metrics {
+    flex-direction: column !important;
+    align-items: flex-start !important;
+    gap: 10px !important;
+  }
+
+  .metric-item {
+    width: 100%;
+    flex-direction: row !important;
+    justify-content: space-between !important;
+    align-items: center !important;
+  }
+
+  /* 5. Panel de Captura e Ingresos (Baldes y Gramera) */
+  .panel-captura {
+    flex-direction: column !important;
+    padding: 12px !important;
+    gap: 16px !important;
+  }
+
+  .seccion-ingreso.border-left {
+    border-left: none !important;
+    border-top: 1px solid #cbd5e1 !important;
+    padding-left: 0 !important;
+    padding-top: 16px !important;
+  }
+
+  .flex-row {
+    grid-template-columns: 1fr !important; /* Pasar inputs y botones a formato lista vertical */
+    gap: 8px !important;
+  }
+
+  .flex-row input, .btn-balde, .btn-corte, .btn-undo {
+    width: 100% !important;
+  }
+
+  /* 6. Título de Sección y Botones de Acción (PDF / Finalizar Lote) */
+  .section-header-row {
+    flex-direction: column !important;
+    align-items: flex-start !important;
+    gap: 12px !important;
+  }
+
+  .section-header-row .no-print {
+    width: 100%;
+    flex-direction: column !important;
+  }
+
+  .btn-pdf, .btn-finish {
+    width: 100% !important;
+  }
+
+  /* 7. Tabla de Cortes con Scroll Horizontal Suave */
+  .data-table {
+    display: block !important;
+    overflow-x: auto !important;
+    white-space: nowrap !important;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  /* 8. Resumen Final */
+  .summary-top {
+    flex-direction: column !important;
+    gap: 4px !important;
+  }
+
+  /* 9. Modal de Historial */
+  .modal-content {
+    width: 95% !important;
+    max-height: 90vh !important;
+  }
+
+  .historial-card-header {
+    flex-direction: column !important;
+    align-items: flex-start !important;
+    gap: 8px !important;
+  }
+
+  .historial-grid {
+    grid-template-columns: 1fr !important;
+  }
+}

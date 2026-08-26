@@ -193,6 +193,11 @@ export class TransferenciaService {
     
     const acumuladoActual = this.librasAcumuladasCorteActual();
 
+    // Protección adicional en capa de servicio
+    if (acumuladoActual <= 0) {
+      return;
+    }
+
     const librasTotalesCorte = acumuladoActual >= limiteCorte ? limiteCorte : acumuladoActual;
     const sobrante = acumuladoActual > limiteCorte ? Number((acumuladoActual - limiteCorte).toFixed(2)) : 0;
 
