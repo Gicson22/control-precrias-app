@@ -1,4 +1,4 @@
-import { Component, inject, ChangeDetectorRef, OnInit } from '@angular/core';
+import { Component, inject, ChangeDetectorRef, OnInit, ElementRef, ViewChild } from '@angular/core';
 import { TransferenciaService, ReporteArchivado } from '../../services/transferencia.service';
 import { CommonModule, DecimalPipe, PercentPipe } from '@angular/common';
 import { FormsModule } from '@angular/forms';
@@ -13,6 +13,7 @@ import Swal from 'sweetalert2';
 export class ReporteTransferencia implements OnInit {
   public service = inject(TransferenciaService);
   private cdr = inject(ChangeDetectorRef);
+  @ViewChild('inputBalde') inputBalde!: ElementRef<HTMLInputElement>;
 
   // Configuración inicial
   public responsable: string = '';
@@ -137,6 +138,11 @@ export class ReporteTransferencia implements OnInit {
     this.service.agregarPesajeBalde(peso);
     this.pesoBaldeBruto = null;
     this.cdr.detectChanges();
+    setTimeout(() => {
+    if (this.inputBalde && this.inputBalde.nativeElement) {
+      this.inputBalde.nativeElement.focus();
+    }
+  }, 0);
   }
 
   public eliminarBalde() {

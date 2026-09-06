@@ -1,32 +1,12 @@
 <div class="reporte-card">
-  <!-- <div class="header-red">
-    <div class="header-brand">
-      <img src="/img/camaron_omarsa.png" alt="Omarsa" style="height: 35px; brightness: 0 invert(1);" />
-      <div class="header-titles">
-        <h1 class="title">GRUPO OMARSA SA</h1>
-        <p class="subtitle">CONTROL DE TRANSFERENCIA DE PRECRÍAS</p>
-      </div>
-    </div>
-    <div style="display: flex; align-items: center; gap: 12px;">
-      <button type="button" class="btn-historial no-print" (click)="abrirHistorial()">
-        📋 Historial ({{ service.historialTransferencias().length }})
-      </button>
-      <img src="/img/omarsa.png" alt="Omarsa" style="height: 65px; brightness: 0 invert(1);" />
-      <span class="badge">REPORTE DE CAMPO</span>
-    </div>
-  </div> -->
-
   <div class="header-red">
-    <!-- LADO IZQUIERDO: Logos y Títulos agrupados -->
     <div class="header-brand">
-      <!-- <img src="/img/camaron_omarsa.png" alt="Camarón Omarsa" class="header-logo shrimp" /> -->
       <div class="logo-box">
         <img src="/img/camaron_omarsa.png" alt="Camarón" class="img-camaron" />
       </div>
       <div class="logo-sun-box">
         <img src="/img/omarsa.png" alt="Omarsa" class="img-sol" />
       </div>
-      <!-- <img src="/img/omarsa.png" alt="Omarsa" class="header-logo brand" /> -->
   
       <div class="header-titles">
         <h1 class="title">GRUPO OMARSA SA</h1>
@@ -43,7 +23,6 @@
     </div>
   </div>
 
-  <!-- Configuración Inicial -->
   <div *ngIf="!sesionIniciada" class="setup-box">
     <h2>Datos de la Piscina</h2>
     <div class="setup-grid">
@@ -133,7 +112,7 @@
       <div class="seccion-ingreso">
         <h3>1. Pesaje de Balde</h3>
         <div class="flex-row">
-          <input type="number" [(ngModel)]="pesoBaldeBruto" name="pesoBaldeBruto" placeholder="LB Balde" (keyup.enter)="sumarBalde()">
+          <input #inputBalde type="number" [(ngModel)]="pesoBaldeBruto" name="pesoBaldeBruto" placeholder="LB Balde" (keyup.enter)="sumarBalde()">
           <button type="button" (click)="sumarBalde()" class="btn-balde">+ Sumar</button>
           <button type="button" (click)="eliminarBalde()" class="btn-undo" *ngIf="service.historialBaldesCorteActual().length > 0">↩ Deshacer</button>
         </div>
