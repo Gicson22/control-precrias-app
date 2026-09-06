@@ -27,7 +27,7 @@
     <h2>Datos de la Piscina</h2>
     <div class="setup-grid">
       <div><label>Responsable:</label><input type="text" [(ngModel)]="responsable" placeholder="Nombre técnico"></div>
-      <div><label>Piscina Origen:</label><input type="text" [(ngModel)]="piscinaOrigen" style="text-transform: uppercase" placeholder="Ej: PC-02"></div>
+      <div><label>Piscina Origen (PC):</label><input type="text" [(ngModel)]="piscinaOrigen" style="text-transform: uppercase" placeholder="Ej: PC-02"></div>
       <div><label>Piscina Destino (PD):</label><input type="text" [(ngModel)]="piscinaDestino" style="text-transform: uppercase" placeholder="Ej: PD-14"></div>
       <div><label>Superficie (HA):</label><input type="number" step="0.01" [(ngModel)]="hectareasPD" placeholder="Ej: 14.6"></div>
       <div><label>Densidad (anim/m²):</label><input type="number" [(ngModel)]="densidadSiembra" placeholder="Ej: 25"></div>
@@ -89,14 +89,17 @@
     <div class="contador-container" [class.alcanzado]="service.librasAcumuladasCorteActual() >= service.header().corteBase">
       <div class="contador-label">LIBRAS ACUMULADAS CORTE ACTUAL</div>
       <div class="contador-numero">
-        {{ service.librasAcumuladasCorteActual() | number:'1.1-1' }} <span class="corte-max">/ {{ service.header().corteBase }} LB</span>
+        {{ service.librasAcumuladasCorteActual() | number:'1.0-0' }} <span class="corte-max">/ {{ service.header().corteBase }} LB</span>
       </div>
+
+      <!-- Dejamos el contenedor siempre visible para que ViewChild nunca sea undefined -->
+      <div style="margin-top: 10px; font-size: 0.9em; color: #555;">
+        <strong *ngIf="service.historialBaldesCorteActual().length > 0">Baldes ingresados en este corte:</strong>
       
-      <div *ngIf="service.historialBaldesCorteActual().length > 0" style="margin-top: 10px; font-size: 0.9em; color: #555;">
-        <strong>Baldes ingresados en este corte:</strong>
-        <div style="display: flex; gap: 8px; flex-wrap: wrap; justify-content: center; margin-top: 5px;">
-          <span *ngFor="let b of service.historialBaldesCorteActual(); let i = index" 
-                style="background: #e2e8f0; padding: 2px 8px; border-radius: 4px; font-weight: bold;">
+        <div #scrollBaldes
+          style="display: flex; gap: 8px; flex-wrap: nowrap; overflow-x: auto; padding: 4px 0; margin-top: 5px; -webkit-overflow-scrolling: touch; scroll-behavior: smooth;">
+          <span *ngFor="let b of service.historialBaldesCorteActual(); let i = index"
+            style="background: #e2e8f0; color: #1e293b; padding: 3px 10px; border-radius: 4px; font-weight: bold; white-space: nowrap; flex-shrink: 0;">
             #{{ i + 1 }}: {{ b }} LB
           </span>
         </div>
@@ -107,25 +110,35 @@
       </div>
     </div>
 
-    <!-- PANEL DE INGRESO ÚNICO -->
+    <!-- PANEL DE INGRESO COMPACTO -->
     <div class="panel-captura no-print">
+    
+      <!-- SECCIÓN 1: PESAJE DE BALDE -->
       <div class="seccion-ingreso">
         <h3>1. Pesaje de Balde</h3>
-        <div class="flex-row">
-          <input #inputBalde type="number" [(ngModel)]="pesoBaldeBruto" name="pesoBaldeBruto" placeholder="LB Balde" (keyup.enter)="sumarBalde()">
-          <button type="button" (click)="sumarBalde()" class="btn-balde">+ Sumar</button>
-          <button type="button" (click)="eliminarBalde()" class="btn-undo" *ngIf="service.historialBaldesCorteActual().length > 0">↩ Deshacer</button>
+        <div class="input-inline-group">
+          <input #inputBalde type="number" [(ngModel)]="pesoBaldeBruto" name="pesoBaldeBruto" placeholder="LB Balde"
+            class="input-pesaje" (keyup.enter)="sumarBalde()">
+    
+          <button type="button" (click)="sumarBalde()" class="btn-icon btn-sumar">+</button>
+    
+          <button type="button" (click)="eliminarBalde()" class="btn-icon btn-undo"
+            [disabled]="service.historialBaldesCorteActual().length === 0">
+            ↩
+          </button>
         </div>
       </div>
-
-      <div class="seccion-ingreso border-left">
+    
+      <!-- SECCIÓN 2: GRAMERA -->
+      <div class="seccion-ingreso border-top-mobile">
         <h3>2. Gramera (Muestra de Corte)</h3>
-        <div class="flex-row">
+        <div class="input-inline-group">
           <input type="number" [(ngModel)]="pesoGrams" name="pesoGrams" placeholder="Peso (g)">
           <input type="number" [(ngModel)]="cantAnimMuestra" name="cantAnimMuestra" placeholder="Animales">
           <button type="button" (click)="guardarCorte()" class="btn-corte">Guardar Corte</button>
         </div>
       </div>
+    
     </div>
 
     <div class="section-header-row">

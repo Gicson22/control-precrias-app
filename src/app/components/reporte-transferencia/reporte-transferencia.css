@@ -66,8 +66,6 @@
   margin-bottom: 20px;
 }
 
-/* Contenedor principal alineado horizontalmente */
-/* Contenedor principal alineado horizontalmente */
 .header-brand {
   display: flex;
   align-items: center;
@@ -90,7 +88,7 @@
   object-fit: contain;
 }
 
-/* 2. Resalte circular blanco para el sol rojo de Omarsa */
+/* Resalte circular blanco para el sol rojo de Omarsa */
 .logo-sun-box {
   background-color: #ffffff;
   border-radius: 50%;
@@ -112,7 +110,6 @@
   height: 90px;
   width: auto;
   object-fit: contain;
-  /* Se eliminó el filter que volvía negro/invisible el icono */
 }
 
 .header-titles {
@@ -207,7 +204,7 @@
   width: 100%;
   padding: 8px 10px;
   border: 1px solid #cbd5e1;
-  border-radius: 4px;
+  border-radius: 6px;
   font-size: 0.88rem;
 }
 
@@ -280,7 +277,7 @@
   font-weight: 700;
 }
 
-/* 4. PANEL DE CAPTURA / INGRESO */
+/* 4. PANEL DE CAPTURA / INGRESO COMPACTO */
 .panel-captura {
   display: flex;
   gap: 20px;
@@ -308,92 +305,108 @@
   padding-left: 20px;
 }
 
-.flex-row {
-  display: grid;
+/* GRUPO ALINEADO EN UNA SOLA FILA FLEX */
+.input-inline-group {
+  display: flex;
   align-items: center;
   gap: 8px;
   width: 100%;
 }
 
-.flex-row input {
-  width: 100%;
-  padding: 8px 10px;
+/* ESTILOS Y REDONDEADO DE LOS INPUTS */
+.input-inline-group input {
+  flex: 1;
+  min-width: 0;
+  padding: 8px 12px;
   border: 1px solid #cbd5e1;
-  border-radius: 4px;
+  border-radius: 6px !important;
   font-size: 0.9rem;
   background-color: #ffffff;
-}
-
-.seccion-ingreso:not(.border-left) .flex-row {
-  grid-template-columns: 1fr max-content 110px;
-}
-
-.seccion-ingreso:not(.border-left) .flex-row input {
-  max-width: none;
-  width: 100%;
-}
-
-.border-left .flex-row {
-  grid-template-columns: 1fr 1fr max-content;
-}
-
-.flex-row input:focus {
   outline: none;
-  border-color: #0284c7;
-  box-shadow: 0 0 0 2px rgba(2, 132, 199, 0.15);
+  transition: border-color 0.2s, box-shadow 0.2s;
 }
 
-/* 5. BOTONES */
-.btn-start, .btn-balde, .btn-corte, .btn-undo {
-  border: none;
-  border-radius: 4px;
+.input-inline-group input:focus {
+  border-color: #0284c7;
+  box-shadow: 0 0 0 3px rgba(2, 132, 199, 0.15);
+}
+
+/* Input de Balde más pequeño y acotado */
+.input-inline-group input.input-pesaje {
+  max-width: 130px;
+  flex: initial;
+}
+
+/* 5. BOTONES E ICONOS */
+.btn-icon {
+  width: 38px;
+  height: 38px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 6px !important;
+  font-size: 1.1rem;
   font-weight: 700;
+  border: none;
   cursor: pointer;
-  transition: background-color 0.2s ease;
-  font-size: 0.88rem;
-  white-space: nowrap;
   flex-shrink: 0;
+  transition: background-color 0.2s;
+}
+
+.btn-sumar {
+  background-color: #0284c7;
+  color: #ffffff;
+}
+
+.btn-sumar:hover {
+  background-color: #0369a1;
+}
+
+.btn-undo {
+  background-color: #e2e8f0;
+  color: #475569;
+  border: 1px solid #cbd5e1;
+}
+
+.btn-undo:hover:not(:disabled) {
+  background-color: #cbd5e1;
+}
+
+.btn-undo:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+.btn-corte {
+  background-color: #16a34a;
+  color: #ffffff;
+  border: none;
+  padding: 0 14px;
+  border-radius: 6px !important;
+  font-weight: 700;
+  font-size: 0.85rem;
+  white-space: nowrap;
+  height: 38px;
+  cursor: pointer;
+  flex-shrink: 0;
+}
+
+.btn-corte:hover {
+  background-color: #15803d;
 }
 
 .btn-start {
   background: var(--omarsa-red);
   color: #ffffff;
   padding: 10px 20px;
+  border: none;
+  border-radius: 6px;
+  font-weight: 700;
+  cursor: pointer;
 }
 
 .btn-start:hover {
   background: var(--omarsa-red-hover);
-}
-
-.btn-balde {
-  background: #0284c7;
-  color: #ffffff;
-  padding: 8px 16px;
-}
-
-.btn-balde:hover {
-  background: #0369a1;
-}
-
-.btn-corte {
-  background: #16a34a;
-  color: #ffffff;
-  padding: 8px 16px;
-}
-
-.btn-corte:hover {
-  background: #15803d;
-}
-
-.btn-undo {
-  background-color: #e2e8f0;
-  color: #4a5568;
-  border: 1px solid #cbd5e0;
-  padding: 8px 12px;
-}
-
-.btn-undo:hover {
-  background-color: #cbd5e0;
 }
 
 .btn-pdf {
@@ -411,7 +424,7 @@
   color: white;
   border: none;
   padding: 8px 14px;
-  border-radius: 4px;
+  border-radius: 6px;
   font-weight: bold;
   cursor: pointer;
 }
@@ -753,18 +766,15 @@
    CONFIGURACIÓN PARA IMPRESIÓN Y PDF
    ========================================== */
 @media print {
-  /* Forzar la renderización de fondos y colores */
   *, *::before, *::after {
     -webkit-print-color-adjust: exact !important;
     print-color-adjust: exact !important;
   }
 
-  /* Ocultar elementos de navegación e interfaz interactiva */
   .no-print, .setup-box, .panel-captura, .contador-container, .modal-overlay, .btn-historial {
     display: none !important;
   }
 
-  /* Ajustar contenedor para ocupar la hoja completa */
   .reporte-card {
     box-shadow: none !important;
     padding: 0 !important;
@@ -774,7 +784,6 @@
     border-radius: 0 !important;
   }
 
-  /* Preservar fondo rojo del encabezado */
   .header-red {
     background-color: #d32f2f !important;
     color: #ffffff !important;
@@ -784,17 +793,14 @@
     align-items: center !important;
   }
 
-  /* Mantener logotipos invertidos/blancos */
   .shrimp-logo {
     filter: brightness(0) invert(1) !important;
   }
 
-  /* Suavizar la marca de agua al imprimir */
   .reporte-card::before {
     opacity: 0.03 !important;
   }
 
-  /* Evitar cortes abruptos en tablas al cambiar de página */
   .data-table {
     page-break-inside: auto;
   }
@@ -864,26 +870,50 @@
     align-items: center !important;
   }
 
+  /* PANEL DE CAPTURA RESPONSIVE EN CELULAR */
   .panel-captura {
     flex-direction: column !important;
     padding: 12px !important;
-    gap: 16px !important;
+    gap: 14px !important;
   }
 
   .seccion-ingreso.border-left {
     border-left: none !important;
-    border-top: 1px solid #cbd5e1 !important;
+    border-top: 1px dashed #cbd5e1 !important;
     padding-left: 0 !important;
-    padding-top: 16px !important;
+    padding-top: 14px !important;
   }
 
-  .flex-row {
-    grid-template-columns: 1fr !important;
+  .input-inline-group {
+    display: flex !important;
+    flex-direction: row !important;
+    align-items: center !important;
     gap: 8px !important;
+    width: 100% !important;
   }
 
-  .flex-row input, .btn-balde, .btn-corte, .btn-undo {
-    width: 100% !important;
+  .input-inline-group input {
+    border-radius: 6px !important;
+    padding: 8px 10px !important;
+    font-size: 0.88rem !important;
+  }
+
+  .input-inline-group input.input-pesaje {
+    width: 172px !important;
+    max-width: 172px !important;
+  }
+
+  .btn-icon {
+    width: 50px !important;
+    height: 38px !important;
+    padding: 0 !important;
+    border-radius: 6px !important;
+  }
+
+  .btn-corte {
+    height: 38px !important;
+    padding: 0 12px !important;
+    border-radius: 6px !important;
   }
 
   .section-header-row {

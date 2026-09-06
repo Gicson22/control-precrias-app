@@ -14,6 +14,7 @@ export class ReporteTransferencia implements OnInit {
   public service = inject(TransferenciaService);
   private cdr = inject(ChangeDetectorRef);
   @ViewChild('inputBalde') inputBalde!: ElementRef<HTMLInputElement>;
+  @ViewChild('scrollBaldes') scrollBaldes!: ElementRef<HTMLDivElement>;
 
   // Configuración inicial
   public responsable: string = '';
@@ -138,11 +139,16 @@ export class ReporteTransferencia implements OnInit {
     this.service.agregarPesajeBalde(peso);
     this.pesoBaldeBruto = null;
     this.cdr.detectChanges();
+
     setTimeout(() => {
-    if (this.inputBalde && this.inputBalde.nativeElement) {
-      this.inputBalde.nativeElement.focus();
-    }
-  }, 0);
+      if (this.scrollBaldes && this.scrollBaldes.nativeElement) {
+        this.scrollBaldes.nativeElement.scrollLeft = this.scrollBaldes.nativeElement.scrollWidth;
+      }
+
+      if (this.inputBalde && this.inputBalde.nativeElement) {
+        this.inputBalde.nativeElement.focus();
+      }
+    }, 0);
   }
 
   public eliminarBalde() {
