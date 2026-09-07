@@ -24,6 +24,17 @@ export class ReporteTransferencia implements OnInit {
   public densidadSiembra: number | null = null;
   public corteBase: number = 200;
 
+  // Parámetros de Muestreo en Vivo
+  oxigenoPrecria: number | null = null;
+  tempPrecria: number | null = null;
+  oxigenoPiscina: number | null = null;
+  tempPiscina: number | null = null;
+
+  dureza: number | null = null;
+  flacidez: number | null = null;
+  muda: number | null = null;
+  distanciaMts: number | null = null;
+
   // Control del Modal de Historial
   public mostrarModalHistorial: boolean = false;
 
@@ -193,6 +204,24 @@ export class ReporteTransferencia implements OnInit {
         Swal.fire('Finalizado', 'El reporte actual se respaldó en el historial.', 'success');
       }
     });
+  }
+
+  onDurezaChange(val: number | null): void {
+    console.log('entra');
+    
+    if (val === null || val === undefined || isNaN(val)) {
+      this.flacidez = null;
+      return;
+    }
+
+    // Clampear valor entre 0 y 100 para evitar porcentajes inválidos
+    const durezaNum = Math.min(Math.max(val, 0), 100);
+
+    // Descontamos % Muda si existe, o calculamos directo la diferencia a 100
+    const mudaVal = this.muda || 0;
+    const calculoFlacidez = 100 - durezaNum - mudaVal;
+
+    this.flacidez = calculoFlacidez >= 0 ? calculoFlacidez : 0;
   }
 
   descargarPDF(): void {

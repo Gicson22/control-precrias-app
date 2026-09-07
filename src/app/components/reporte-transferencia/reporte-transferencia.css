@@ -208,16 +208,239 @@
   font-size: 0.88rem;
 }
 
+/* METADATA CONTAINER PRINCIPAL */
 .metadata-box {
-  background: #f8fafc;
-  border: 1px solid #cbd5e1;
-  border-radius: 8px;
-  padding: 14px 20px;
+  background: #ffffff;
+  border: 1px solid #dbeade;
+  border-radius: 10px;
+  padding: 14px;
   margin-bottom: 20px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+/* BLOQUE DE INFORMACIÓN SUPERIOR */
+.info-top-container {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.info-pill-row {
   display: flex;
   justify-content: space-between;
-  flex-wrap: wrap;
+  align-items: center;
+}
+
+.pill-date {
+  font-size: 0.75rem;
+  color: #475569;
+  font-weight: 500;
+}
+
+.pill-badge.red-badge {
+  background: #fee2e2;
+  color: #991b1b;
+  border: 1px solid #fca5a5;
+  font-size: 0.75rem;
+  padding: 3px 8px;
+  border-radius: 12px;
+}
+
+.tech-row {
+  font-size: 0.8rem;
+  color: #334155;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.tech-label {
+  color: #64748b;
+  font-weight: 500;
+}
+
+.tech-name {
+  color: #0369a1;
+  font-weight: 700;
+}
+
+/* CARDS DE ORIGEN (PC) Y DESTINO (PD) */
+.route-box {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background: #f8fafc;
+  padding: 8px 12px;
+  border-radius: 8px;
+  border: 1px solid #e2e8f0;
+}
+
+.route-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  flex: 1;
+}
+
+.route-tag {
+  font-size: 0.62rem;
+  font-weight: 800;
+  letter-spacing: 0.5px;
+}
+
+.pc-card .route-tag { color: #d97706; } /* Color Ámbar/Naranja para Origen PC */
+.pd-card .route-tag { color: #2563eb; } /* Color Azul para Destino PD */
+
+.route-val {
+  font-size: 1.1rem;
+  font-weight: 800;
+  color: #0f172a;
+  text-transform: uppercase;
+}
+
+.route-arrow {
+  font-size: 1.1rem;
+  color: #94a3b8;
+  padding: 0 8px;
+}
+
+/* MÉTRICAS CHIPS (Área y Densidad) */
+.metrics-row {
+  display: flex;
+  gap: 8px;
+}
+
+.metric-chip {
+  flex: 1;
+  background: #f1f5f9;
+  padding: 5px 8px;
+  border-radius: 6px;
+  font-size: 0.73rem;
+  color: #475569;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.metric-chip strong {
+  color: #0f172a;
+}
+
+.meta-divider {
+  height: 1px;
+  border-bottom: 1px dashed #cbd5e1;
+  margin: 2px 0;
+}
+
+/* SUBGRUPOS DE INPUTS DE CALIDAD */
+.meta-section-inputs {
+  display: flex;
+  flex-direction: column;
   gap: 12px;
+}
+
+.input-subgroup {
+  background: #f8fafc;
+  border: 1px solid #e2e8f0;
+  border-radius: 8px;
+  padding: 8px 10px;
+}
+
+.subgroup-label {
+  display: block;
+  font-size: 0.68rem;
+  font-weight: 700;
+  color: #0284c7;
+  text-transform: uppercase;
+  letter-spacing: 0.4px;
+  margin-bottom: 8px;
+}
+
+.grid-inputs-3col {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
+}
+
+.input-item {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.input-item label {
+  font-size: 0.65rem;
+  font-weight: 600;
+  color: #475569;
+  white-space: nowrap;
+}
+
+.input-item input {
+  width: 100%;
+  padding: 5px 6px;
+  border: 1px solid #cbd5e1;
+  border-radius: 5px !important;
+  font-size: 0.8rem;
+  outline: none;
+  background-color: #ffffff;
+  text-align: center;
+}
+
+.input-item input:focus {
+  border-color: #0284c7;
+  box-shadow: 0 0 0 2px rgba(2, 132, 199, 0.15);
+}
+
+/* CONTENEDOR DE BLOQUES AGUA (PC Y PD) */
+.water-sections-container {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-top: 4px;
+}
+
+/* MINI TARJETAS DE AGUA */
+.water-card {
+  padding: 8px 10px;
+  border-radius: 6px;
+  border: 1px solid #e2e8f0;
+}
+
+.water-card.pc-water {
+  background-color: #fffbeb; /* Fondo cálido suave para PC */
+  border-color: #fef3c7;
+}
+
+.water-card.pd-water {
+  background-color: #f0f9ff; /* Fondo azul suave para PD */
+  border-color: #e0f2fe;
+}
+
+.water-card-title {
+  display: block;
+  font-size: 0.68rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.4px;
+  margin-bottom: 6px;
+}
+
+.water-card-title.pc-title {
+  color: #b45309; /* Texto ámbar para PC */
+}
+
+.water-card-title.pd-title {
+  color: #0369a1; /* Texto azul para PD */
+}
+
+/* CUADRÍCULA EXACTA DE 2 COLUMNAS PARA O2 Y TEMP */
+.grid-inputs-2col {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
 }
 
 .meta-col p {
