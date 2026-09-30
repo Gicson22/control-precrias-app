@@ -1,6 +1,7 @@
-import { Component, inject, ChangeDetectorRef, OnInit, ElementRef, ViewChild } from '@angular/core';
+import { Component, inject, ChangeDetectorRef, OnInit, ElementRef, ViewChild, signal, DOCUMENT, PLATFORM_ID } from '@angular/core';
 import { TransferenciaService, ReporteArchivado } from '../../services/transferencia.service';
 import { CommonModule, DecimalPipe, PercentPipe } from '@angular/common';
+import { isPlatformBrowser } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import Swal from 'sweetalert2';
 
@@ -15,6 +16,8 @@ export class ReporteTransferencia implements OnInit {
   private cdr = inject(ChangeDetectorRef);
   @ViewChild('inputBalde') inputBalde!: ElementRef<HTMLInputElement>;
   @ViewChild('scrollBaldes') scrollBaldes!: ElementRef<HTMLDivElement>;
+  private document = inject(DOCUMENT);
+  private platformId = inject(PLATFORM_ID);
 
   // Configuración inicial
   public responsable: string = '';
@@ -47,7 +50,38 @@ export class ReporteTransferencia implements OnInit {
     return this.service.sesionIniciada();
   }
 
+  // 1. Estado actual manejado con Signal (para resolver estadoActual())
+  public estadoActual = signal<'EN_PROCESO' | 'PARALIZADA_MUDA' | 'PARALIZADA_MAREA' | 'LIQUIDADA'>('EN_PROCESO');
+
+  // 2. Nuevos campos para la siembra en la precría
+  // public cantidadRealSembrada: number | null = null;
+  // public cantidadFacturada: number | null = null;
+
+  // 3. Método para cambiar el estado (resuelve TS2339: cambiarEstado)
+  public cambiarEstado(nuevoEstado: any): void {
+    this.estadoActual.set(nuevoEstado);
+  }
+
+  // 4. Método para formatear el texto del estado (resuelve TS2554: getTextoEstado)
+  public getTextoEstado(estado?: string): string {
+    const estadoEvaluar = estado || this.estadoActual();
+    
+    switch (estadoEvaluar) {
+      case 'EN_PROCESO':
+        return '🟢 EN PROCESO';
+      case 'PARALIZADA_MUDA':
+        return '🟠 PARALIZADA X MUDA';
+      case 'PARALIZADA_MAREA':
+        return '🔵 PARALIZADA X MAREA';
+      case 'LIQUIDADA':
+        return '🔴 LIQUIDADA';
+      default:
+        return '🟢 EN PROCESO';
+    }
+  }
+
   ngOnInit(): void {
+    this.irArriba();
     if (this.service.tieneSesionGuardada() && !this.sesionIniciada) {
       Swal.fire({
         title: '¡Transferencia detectada!',
@@ -58,7 +92,8 @@ export class ReporteTransferencia implements OnInit {
         cancelButtonColor: '#d33',
         confirmButtonText: 'Continuar Reporte',
         cancelButtonText: 'Iniciar Nuevo',
-        allowOutsideClick: false
+        allowOutsideClick: false,
+        focusConfirm: false
       }).then((result) => {
         if (result.isConfirmed) {
           this.service.cargarEstadoGuardado();
@@ -75,9 +110,25 @@ export class ReporteTransferencia implements OnInit {
           this.limpiarFormularioLocal();
         }
         this.cdr.detectChanges();
+        setTimeout(() => this.irArriba(), 50);
       });
     } else if (this.sesionIniciada) {
       this.sincronizarInputsDesdeHeader();
+      setTimeout(() => this.irArriba(), 50);
+    }
+  }
+
+  private irArriba(): void {
+    // Solo se ejecuta si estamos corriendo en el navegador (cliente)
+    if (isPlatformBrowser(this.platformId)) {
+      window.scrollTo({ top: 0, behavior: 'instant' });
+
+      if (this.document.documentElement) {
+        this.document.documentElement.scrollTop = 0;
+      }
+      if (this.document.body) {
+        this.document.body.scrollTop = 0;
+      }
     }
   }
 
@@ -89,6 +140,13 @@ export class ReporteTransferencia implements OnInit {
     this.hectareasPD = h.hectareasPD;
     this.densidadSiembra = h.densidadSiembra;
     this.corteBase = h.corteBase;
+    this.oxigenoPrecria = h.oxigenoPrecria ?? null;
+    this.tempPrecria = h.tempPrecria ?? null;
+    this.oxigenoPiscina = h.oxigenoPiscina ?? null;
+    this.tempPiscina = h.tempPiscina ?? null;
+    this.dureza = h.dureza ?? null;
+    this.muda = h.muda ?? null;
+    this.distanciaMts = h.distanciaMts ?? null;
   }
 
   private limpiarFormularioLocal() {
@@ -98,6 +156,13 @@ export class ReporteTransferencia implements OnInit {
     this.hectareasPD = null;
     this.densidadSiembra = null;
     this.corteBase = 200;
+    this.oxigenoPrecria = null;
+    this.tempPrecria = null;
+    this.oxigenoPiscina = null;
+    this.tempPiscina = null;
+    this.dureza = null;
+    this.muda = null;
+    this.distanciaMts = null;
   }
 
   public abrirHistorial() {
@@ -138,8 +203,33 @@ export class ReporteTransferencia implements OnInit {
       piscinaDestino: this.piscinaDestino,
       hectareasPD: Number(this.hectareasPD),
       densidadSiembra: Number(this.densidadSiembra),
-      corteBase: Number(this.corteBase)
+      corteBase: Number(this.corteBase),
+      oxigenoPrecria: this.oxigenoPrecria,
+      tempPrecria: this.tempPrecria,
+      oxigenoPiscina: this.oxigenoPiscina,
+      tempPiscina: this.tempPiscina,
+      dureza: this.dureza,
+      muda: this.muda,
+      distanciaMts: this.distanciaMts
     });
+    this.cdr.detectChanges();
+    setTimeout(() => {
+      this.irArriba();
+    }, 50);
+  }
+
+  public guardarParametrosMuestreo() {
+    this.service.header.update(h => ({
+      ...h,
+      oxigenoPrecria: this.oxigenoPrecria,
+      tempPrecria: this.tempPrecria,
+      oxigenoPiscina: this.oxigenoPiscina,
+      tempPiscina: this.tempPiscina,
+      dureza: this.dureza,
+      flacidez: this.flacidezCalculada,
+      muda: this.muda,
+      distanciaMts: this.distanciaMts
+    }));
   }
 
   public sumarBalde() {
@@ -206,22 +296,17 @@ export class ReporteTransferencia implements OnInit {
     });
   }
 
-  onDurezaChange(val: number | null): void {
-    console.log('entra');
-    
-    if (val === null || val === undefined || isNaN(val)) {
-      this.flacidez = null;
-      return;
+  get flacidezCalculada(): number | null {
+    if (this.dureza === null || this.dureza === undefined || isNaN(this.dureza)) {
+      return null;
     }
 
-    // Clampear valor entre 0 y 100 para evitar porcentajes inválidos
-    const durezaNum = Math.min(Math.max(val, 0), 100);
+    // Asegura que dureza esté entre 0 y 100
+    const d = Math.min(Math.max(this.dureza, 0), 100);
+    // Asegura que la muda no haga superar el 100%
+    const m = Math.min(Math.max(this.muda || 0, 0), 100 - d);
 
-    // Descontamos % Muda si existe, o calculamos directo la diferencia a 100
-    const mudaVal = this.muda || 0;
-    const calculoFlacidez = 100 - durezaNum - mudaVal;
-
-    this.flacidez = calculoFlacidez >= 0 ? calculoFlacidez : 0;
+    return 100 - d - m;
   }
 
   descargarPDF(): void {

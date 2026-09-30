@@ -1,57 +1,63 @@
 <div class="reporte-card">
+  <!-- ENCABEZADO CORPORATIVO -->
   <div class="header-red">
-    <div class="header-brand">
-      <div class="logo-box">
-        <img src="/img/camaron_omarsa.png" alt="Camarón" class="img-camaron" />
-      </div>
+    <div class="header-identity">
       <div class="logo-sun-box">
         <img src="/img/omarsa.png" alt="Omarsa" class="img-sol" />
       </div>
-
       <div class="header-titles">
-        <h1 class="title">GRUPO OMARSA SA</h1>
-        <p class="subtitle">CONTROL DE TRANSFERENCIA DE PRECRÍAS</p>
+        <h1 class="title">GRUPO OMARSA S.A.</h1>
+        <p class="subtitle">Control de Transferencia de Precrías</p>
       </div>
     </div>
 
-    <!-- LADO DERECHO: Acciones y Badge -->
-    <div class="header-actions">
-      <button type="button" class="btn-historial no-print" (click)="abrirHistorial()">
+    <div class="header-toolbar">
+      <button type="button" class="btn-historial no-print" (click)="abrirHistorial()" title="Ver historial de transferencias">
         📋 Historial ({{ service.historialTransferencias().length }})
       </button>
-      <span class="badge">REPORTE DE CAMPO</span>
+      <span class="badge-campo">REPORTE DE CAMPO</span>
     </div>
   </div>
 
+  <!-- SETUP INICIAL -->
   <div *ngIf="!sesionIniciada" class="setup-box">
     <h2>Datos de la Piscina</h2>
     <div class="setup-grid">
-      <div><label>Responsable:</label><input type="text" [(ngModel)]="responsable" placeholder="Nombre técnico"></div>
-      <div><label>Piscina Origen (PC):</label><input type="text" [(ngModel)]="piscinaOrigen"
-          style="text-transform: uppercase" placeholder="Ej: PC-02"></div>
-      <div><label>Piscina Destino (PD):</label><input type="text" [(ngModel)]="piscinaDestino"
-          style="text-transform: uppercase" placeholder="Ej: PD-14"></div>
-      <div><label>Superficie (HA):</label><input type="number" step="0.01" [(ngModel)]="hectareasPD"
-          placeholder="Ej: 14.6"></div>
-      <div><label>Densidad (anim/m²):</label><input type="number" [(ngModel)]="densidadSiembra" placeholder="Ej: 25">
-      </div>
+      <div><label>Responsable:</label><input type="text" [(ngModel)]="responsable" style="text-transform: uppercase" placeholder="Nombre técnico"></div>
+      <div><label>Piscina Origen (PC):</label><input type="text" [(ngModel)]="piscinaOrigen" style="text-transform: uppercase" placeholder="Ej: PC-02"></div>
+      <div><label>Piscina Destino (PD):</label><input type="text" [(ngModel)]="piscinaDestino" style="text-transform: uppercase" placeholder="Ej: PD-14"></div>
+      <div><label>Superficie (HA):</label><input type="number" step="0.01" [(ngModel)]="hectareasPD" placeholder="Ej: 14.6"></div>
+      <div><label>Densidad (anim/m²):</label><input type="number" [(ngModel)]="densidadSiembra" placeholder="Ej: 25"></div>
       <div><label>Corte Base (LB):</label><input type="number" [(ngModel)]="corteBase"></div>
+      <!-- <div><label>Cant. Real Sembrada (PC):</label><input type="number" [(ngModel)]="cantidadRealSembrada" placeholder="Ej: 2000000"></div>
+      <div><label>Cant. Facturada (Larvas):</label><input type="number" [(ngModel)]="cantidadFacturada" placeholder="Ej: 1800000"></div> -->
     </div>
     <button (click)="iniciarRegistro()" class="btn-start">Iniciar Control</button>
   </div>
 
-  <!-- Panel de Trabajo Activo -->
+  <!-- PANEL DE TRABAJO ACTIVO -->
   <div *ngIf="sesionIniciada">
-    <!-- PANEL DE INFORMACIÓN Y PARÁMETROS MEJORADO -->
     <div class="metadata-box">
 
-      <!-- BLOQUE 1: DATOS CLAVE DE TRANSFERENCIA (ORGANIZADO Y LEÍBLE) -->
       <div class="info-top-container">
-
-        <!-- Fila Fecha, Responsable y Corte Base -->
+        <!-- Fila Fecha y Corte -->
         <div class="info-pill-row">
           <span class="pill-date">📅 {{ service.header().fechaHora }}</span>
           <span class="pill-badge red-badge">Corte: <strong>{{ service.header().corteBase }} LB</strong></span>
+        </div>
+
+        <!-- Estado Operativo Centrado -->
+        <div class="status-row-centered">
+          <div class="status-pill-box" [ngClass]="estadoActual().toLowerCase()">
+            <span class="status-label">Estado:</span>
+            <select [ngModel]="estadoActual()" (ngModelChange)="cambiarEstado($event)" class="select-estado-pill no-print">
+              <option value="EN_PROCESO">🟢 EN PROCESO</option>
+              <option value="PARALIZADA_MUDA">🟠 PARALIZADA X MUDA</option>
+              <option value="PARALIZADA_MAREA">🔵 PARALIZADA X MAREA</option>
+              <option value="LIQUIDADA">🔴 LIQUIDADA</option>
+            </select>
+            <strong class="status-print-text print-show">{{ getTextoEstado(estadoActual()) }}</strong>
+          </div>
         </div>
 
         <div class="tech-row">
@@ -59,22 +65,22 @@
           <strong class="tech-name">{{ service.header().responsable || 'No asignado' }}</strong>
         </div>
 
-        <!-- Módulo Origen (PC) -> Destino (PD) con distinción visual -->
+        <!-- Origen PC -> Destino PD -->
         <div class="route-box">
           <div class="route-card pc-card">
             <span class="route-tag">ORIGEN (PC)</span>
-            <span class="route-val">{{ service.header().piscinaOrigen }}</span>
+            <span class="route-val" style="text-transform: uppercase;">{{ service.header().piscinaOrigen }}</span>
           </div>
 
           <span class="route-arrow">➔</span>
 
           <div class="route-card pd-card">
             <span class="route-tag">DESTINO (PD)</span>
-            <span class="route-val">{{ service.header().piscinaDestino }}</span>
+            <span class="route-val" style="text-transform: uppercase;">{{ service.header().piscinaDestino }}</span>
           </div>
         </div>
 
-        <!-- Metadatos de la piscina destino -->
+        <!-- Metadatos Destino -->
         <div class="metrics-row">
           <div class="metric-chip">
             <span>Área (PD):</span> <strong>{{ service.header().hectareasPD }} ha</strong>
@@ -87,76 +93,70 @@
 
       <div class="meta-divider"></div>
 
-      <!-- BLOQUE 2: PARÁMETROS FISICOQUÍMICOS Y MUESTREO (INPUTS SEPARADOS) -->
+      <!-- PARÁMETROS FISICOQUÍMICOS Y MUESTREO -->
       <div class="meta-section-inputs">
-
-        <!-- Subgrupo Físico-Químicos Agua Dividido por Ubicación -->
         <div class="input-subgroup">
           <span class="subgroup-label">💧 Físico-Químicos Agua</span>
-
           <div class="water-sections-container">
-
-            <!-- Bloque Precría (PC) -->
+            <!-- PC -->
             <div class="water-card pc-water shadow-sm">
               <span class="water-card-title pc-title">Precría (PC)</span>
               <div class="grid-inputs-2col">
                 <div class="input-item">
                   <label>O₂ (mg/L)</label>
-                  <input type="number" step="0.1" [(ngModel)]="oxigenoPrecria">
+                  <input type="number" step="0.1" [(ngModel)]="oxigenoPrecria" (ngModelChange)="guardarParametrosMuestreo()">
                 </div>
                 <div class="input-item">
                   <label>T° (°C)</label>
-                  <input type="number" step="0.1" [(ngModel)]="tempPrecria">
+                  <input type="number" step="0.1" [(ngModel)]="tempPrecria" (ngModelChange)="guardarParametrosMuestreo()">
                 </div>
               </div>
             </div>
 
-            <!-- Bloque Piscina Destino (PD) -->
+            <!-- PD -->
             <div class="water-card pd-water shadow-sm">
               <span class="water-card-title pd-title">Piscina Destino (PD)</span>
               <div class="grid-inputs-2col">
                 <div class="input-item">
                   <label>O₂ (mg/L)</label>
-                  <input type="number" step="0.1" [(ngModel)]="oxigenoPiscina">
+                  <input type="number" step="0.1" [(ngModel)]="oxigenoPiscina" (ngModelChange)="guardarParametrosMuestreo()">
                 </div>
                 <div class="input-item">
                   <label>T° (°C)</label>
-                  <input type="number" step="0.1" [(ngModel)]="tempPiscina">
+                  <input type="number" step="0.1" [(ngModel)]="tempPiscina" (ngModelChange)="guardarParametrosMuestreo()">
                 </div>
               </div>
             </div>
-
           </div>
         </div>
 
-        <!-- Subgrupo Textura y Logística -->
+        <!-- Muestreo -->
         <div class="input-subgroup">
           <span class="subgroup-label">🦐 Exoesqueleto / Muestreo</span>
           <div class="grid-inputs-3col">
             <div class="input-item">
               <label>% Dureza</label>
-              <input type="number" [(ngModel)]="dureza" (ngModelChange)="onDurezaChange($event)">
+              <input type="number" [(ngModel)]="dureza" min="0" max="100" (ngModelChange)="guardarParametrosMuestreo()">
             </div>
             <div class="input-item">
               <label>% Flacidez</label>
-              <input type="number" [(ngModel)]="flacidez" [disabled]="true">
+              <input type="number" [value]="flacidezCalculada" disabled readonly>
             </div>
             <div class="input-item">
               <label>% Muda</label>
-              <input type="number" [(ngModel)]="muda">
+              <input type="number" [(ngModel)]="muda" min="0" max="100" (ngModelChange)="guardarParametrosMuestreo()">           
             </div>
             <div class="input-item">
               <label>Distancia (m)</label>
-              <input type="number" [(ngModel)]="distanciaMts">
+              <input type="number" [(ngModel)]="distanciaMts" (ngModelChange)="guardarParametrosMuestreo()">
             </div>
           </div>
         </div>
-
       </div>
 
     </div>
 
-    <!-- TARJETA DE POBLACIÓN OBJETIVO VS REAL -->
+    <!-- POBLACIÓN OBJETIVO -->
     <div class="poblacion-box">
       <div class="poblacion-header">
         <span>POBLACIÓN OBJETIVO (SIEMBRA)</span>
@@ -169,14 +169,15 @@
         <div class="metric-item">
           <span class="metric-label">Camarones Requeridos (Meta):</span>
           <span class="metric-value target">
-            {{ (service.header().hectareasPD * 10000 * service.header().densidadSiembra) | number:'1.0-0' }} anim
+            {{ (service.header().hectareasPD * 10000 * service.header().densidadSiembra) | number:'1.0-0' }} <small
+              style="font-size: 0.72rem;">anim</small>
           </span>
         </div>
 
         <div class="metric-item">
           <span class="metric-label">Camarones Sembrados (Acumulado):</span>
           <span class="metric-value actual">
-            {{ service.totalCamaronesMovidos() | number:'1.0-0' }} anim
+            {{ service.totalCamaronesMovidos() | number:'1.0-0' }} <small style="font-size: 0.72rem;">anim</small>
           </span>
         </div>
 
@@ -184,8 +185,7 @@
           <span class="metric-label">Cumplimiento / Avance:</span>
           <span class="metric-value badge-porcentaje"
             [class.completado]="service.totalCamaronesMovidos() >= (service.header().hectareasPD * 10000 * service.header().densidadSiembra)">
-            {{ (service.totalCamaronesMovidos() / (service.header().hectareasPD * 10000 *
-            service.header().densidadSiembra))
+            {{ (service.totalCamaronesMovidos() / (service.header().hectareasPD * 10000 * service.header().densidadSiembra))
             | percent:'1.1-1' }}
           </span>
         </div>
@@ -193,49 +193,38 @@
     </div>
 
     <!-- CONTADOR DE LIBRAS EN TIEMPO REAL -->
-    <div class="contador-container"
-      [class.alcanzado]="service.librasAcumuladasCorteActual() >= service.header().corteBase">
+    <div class="contador-container" [class.alcanzado]="service.librasAcumuladasCorteActual() >= service.header().corteBase">
       <div class="contador-label">LIBRAS ACUMULADAS CORTE ACTUAL</div>
       <div class="contador-numero">
-        {{ service.librasAcumuladasCorteActual() | number:'1.0-0' }} <span class="corte-max">/ {{
-          service.header().corteBase }} LB</span>
+        {{ service.librasAcumuladasCorteActual() | number:'1.0-0' }}
+        <span class="corte-max">/ {{ service.header().corteBase }} LB</span>
       </div>
 
-      <!-- Dejamos el contenedor siempre visible para que ViewChild nunca sea undefined -->
-      <div style="margin-top: 10px; font-size: 0.9em; color: #555;">
+      <div class="baldes-list-container">
         <strong *ngIf="service.historialBaldesCorteActual().length > 0">Baldes ingresados en este corte:</strong>
 
-        <div #scrollBaldes
-          style="display: flex; gap: 8px; flex-wrap: nowrap; overflow-x: auto; padding: 4px 0; margin-top: 5px; -webkit-overflow-scrolling: touch; scroll-behavior: smooth;">
-          <span *ngFor="let b of service.historialBaldesCorteActual(); let i = index"
-            style="background: #e2e8f0; color: #1e293b; padding: 3px 10px; border-radius: 4px; font-weight: bold; white-space: nowrap; flex-shrink: 0;">
+        <div #scrollBaldes class="baldes-scroll-row">
+          <span *ngFor="let b of service.historialBaldesCorteActual(); let i = index" class="balde-chip">
             #{{ i + 1 }}: {{ b }} LB
           </span>
         </div>
       </div>
 
-      <div *ngIf="service.librasAcumuladasCorteActual() >= service.header().corteBase" class="alerta-corte"
-        style="margin-top: 10px; color: #155724; background-color: #d4edda; padding: 8px; border-radius: 4px;">
+      <div *ngIf="service.librasAcumuladasCorteActual() >= service.header().corteBase" class="alerta-corte">
         ¡Meta del corte alcanzada! Ingresa el peso en gramos y animales para guardar la fila.
       </div>
     </div>
 
-    <!-- PANEL DE INGRESO COMPACTO -->
+    <!-- PANEL DE INGRESO RÁPIDO PARA CAMPO -->
     <div class="panel-captura no-print">
 
       <!-- SECCIÓN 1: PESAJE DE BALDE -->
       <div class="seccion-ingreso">
         <h3>1. Pesaje de Balde</h3>
         <div class="input-inline-group">
-          <input #inputBalde type="number" [(ngModel)]="pesoBaldeBruto" name="pesoBaldeBruto" placeholder="LB Balde"
-            class="input-pesaje" (keyup.enter)="sumarBalde()">
-
+          <input #inputBalde type="number" [(ngModel)]="pesoBaldeBruto" name="pesoBaldeBruto" placeholder="LB Balde" class="input-pesaje" (keyup.enter)="sumarBalde()">
           <button type="button" (click)="sumarBalde()" class="btn-icon btn-sumar">+</button>
-
-          <button type="button" (click)="eliminarBalde()" class="btn-icon btn-undo"
-            [disabled]="service.historialBaldesCorteActual().length === 0">
-            ↩
-          </button>
+          <button type="button" (click)="eliminarBalde()" class="btn-icon btn-undo" [disabled]="service.historialBaldesCorteActual().length === 0">↩</button>
         </div>
       </div>
 
@@ -245,62 +234,65 @@
         <div class="input-inline-group">
           <input type="number" [(ngModel)]="pesoGrams" name="pesoGrams" placeholder="Peso (g)">
           <input type="number" [(ngModel)]="cantAnimMuestra" name="cantAnimMuestra" placeholder="Animales">
-          <button type="button" (click)="guardarCorte()" class="btn-corte">Guardar Corte</button>
+          <button type="button" (click)="guardarCorte()" class="btn-corte">⚙️ Procesar</button>
         </div>
       </div>
 
     </div>
 
     <div class="section-header-row">
-      <h2 class="section-title">CONTROL DE REGISTRO DE MUESTREO Y CORTES</h2>
-      <div class="no-print" style="display: flex; gap: 10px;">
-        <button type="button" class="btn-pdf" (click)="descargarPDF()">
-          🖨️ Descargar / Imprimir PDF
-        </button>
-        <button type="button" class="btn-finish" (click)="finalizarTransferencia()">
-          🏁 Finalizar Lote
-        </button>
+      <h2 class="section-title">HISTORIAL DE CORTES</h2>
+      <div class="no-print btn-group-actions">
+        <button type="button" class="btn-pdf" (click)="descargarPDF()">🖨️ Descargar / Imprimir PDF</button>
+        <button type="button" class="btn-finish" (click)="finalizarTransferencia()">🏁 Finalizar Lote</button>
       </div>
     </div>
 
-    <table class="data-table">
-      <thead>
-        <tr>
-          <th># Corte</th>
-          <th>Peso (g)</th>
-          <th>Animales</th>
-          <th>Gramos (PL/GR)</th>
-          <th>Totales (LB)</th>
-          <th>Cant. Anim (Lote)</th>
-          <th>Total Acumulado</th>
-        </tr>
-      </thead>
-      <tbody>
-        <tr *ngFor="let corte of service.cortes()">
-          <td class="font-bold">#{{ corte.numeroCorte }}</td>
-          <td>{{ corte.pesoAnimG }}</td>
-          <td>{{ corte.cantAnimMuestra }}</td>
-          <td class="highlight">{{ corte.gramajePLGR | number:'1.2-2' }}</td>
-          <td class="font-bold">{{ corte.librasTotales }}</td>
-          <td>{{ corte.cantAnimLote | number }}</td>
-          <td class="font-bold total-col">{{ corte.totalAcumulado | number }}</td>
-        </tr>
-        <tr *ngIf="service.cortes().length === 0">
-          <td colspan="7" style="text-align: center; color: #888;">Ingresa pesajes de baldes arriba. Al tomar la muestra
-            en la gramera, presiona "Guardar Corte".</td>
-        </tr>
-      </tbody>
-    </table>
+    <div class="table-responsive">
+      <table class="data-table">
+        <thead>
+          <tr>
+            <th># Corte</th>
+            <th>Peso (g)</th>
+            <th>Animales</th>
+            <th>Gramos (PL/GR)</th>
+            <th>Totales (LB)</th>
+            <th>Cant. Anim (Lote)</th>
+            <th>Total Acumulado</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr *ngFor="let corte of service.cortes()">
+            <td class="font-bold">#{{ corte.numeroCorte }}</td>
+            <td>{{ corte.pesoAnimG }}</td>
+            <td>{{ corte.cantAnimMuestra }}</td>
+            <td class="highlight">{{ corte.gramajePLGR }}</td>
+            <td class="font-bold">{{ corte.librasTotales }}</td>
+            <td>{{ corte.cantAnimLote | number }}</td>
+            <td class="font-bold total-col">{{ corte.totalAcumulado | number }}</td>
+          </tr>
+          <tr *ngIf="service.cortes().length === 0">
+            <td colspan="7" class="empty-table-msg">Ingresa pesajes de baldes arriba. Al tomar la muestra en la gramera, presiona "Guardar Corte".</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
 
     <div class="summary-box">
       <div class="summary-top">
-        <span><strong>Total Libras:</strong> {{ service.totalLibrasTransferidas() | number:'1.1-1' }} LB</span>
-        <span><strong>Gramaje Promedio:</strong> {{ service.gramajePromedio() | number:'1.2-2' }} g</span>
+        <div class="metric-item">
+          <span class="label">Total Libras</span>
+          <span class="value">{{ service.totalLibrasTransferidas() | number:'1.0-0' }} LB</span>
+        </div>
+        <div class="metric-item">
+          <span class="label">Gramaje Promedio</span>
+          <span class="value">{{ service.gramajePromedio() | number:'1.2-2' }} g</span>
+        </div>
       </div>
       <div class="summary-main">
-        GRAN TOTAL CAMARONES MOVIDOS: <span>{{ service.totalCamaronesMovidos() | number }}</span>
+        <span class="main-title">GRAN TOTAL CAMARONES MOVIDOS:</span>
+        <span class="main-value">{{ service.totalCamaronesMovidos() | number }}</span>
       </div>
-    </div>
   </div>
 
   <hr class="footer-divider" />
@@ -311,7 +303,9 @@
   </p>
 </div>
 
-<!-- MODAL DE HISTORIAL DESPLEGABLE -->
+</div>
+
+<!-- MODAL HISTORIAL -->
 <div class="modal-overlay no-print" *ngIf="mostrarModalHistorial">
   <div class="modal-content">
     <div class="modal-header">
@@ -337,10 +331,8 @@
 
         <div class="historial-grid">
           <p><strong>Responsable: </strong> {{ item.header.responsable || '-' }}</p>
-          <p><strong>Área / Densidad: </strong> {{ item.header.hectareasPD }} ha | {{ item.header.densidadSiembra }}
-            anim/m²</p>
-          <p><strong>Total Transferido: </strong> <span class="destacado">{{ item.totalAnimales | number }} anim</span>
-          </p>
+          <p><strong>Área / Densidad: </strong> {{ item.header.hectareasPD }} ha | {{ item.header.densidadSiembra }} anim/m²</p>
+          <p><strong>Total Transferido: </strong> <span class="destacado">{{ item.totalAnimales | number }} anim</span></p>
           <p><strong>Cumplimiento / Avance: </strong> <span class="destacado">{{ item.porcentajeAvance }}%</span></p>
           <p><strong>Cortes Realizados: </strong> {{ item.cortes.length }} cortes</p>
         </div>

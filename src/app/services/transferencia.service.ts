@@ -200,8 +200,11 @@ export class TransferenciaService {
 
     const librasTotalesCorte = acumuladoActual >= limiteCorte ? limiteCorte : acumuladoActual;
     const sobrante = acumuladoActual > limiteCorte ? Number((acumuladoActual - limiteCorte).toFixed(2)) : 0;
-
-    const gramajePLGR = Number((Number(pesoG) / Number(cantAnim)).toFixed(2));
+    
+    const divisionDirecta = Number(pesoG) / Number(cantAnim);
+    
+    const gramajePLGR = Math.floor(divisionDirecta * 100) / 100;
+    //const gramajePLGR = Number((Number(pesoG) / Number(cantAnim)).toFixed(2));
     const cantAnimLote = Math.round((librasTotalesCorte * this.GRAMOS_POR_LIBRA) / gramajePLGR);
 
     const acumAnterior = listaActual.length > 0 ? listaActual[listaActual.length - 1].totalAcumulado : 0;
@@ -229,7 +232,10 @@ export class TransferenciaService {
   public gramajePromedio = computed(() => {
     const lista = this.cortes();
     if (lista.length === 0) return 0;
-    return Number((lista.reduce((acc, c) => acc + c.gramajePLGR, 0) / lista.length).toFixed(2));
+    const promedio = lista.reduce((acc, c) => acc + c.gramajePLGR, 0) / lista.length;
+
+    // Truncado a 2 decimales
+    return Math.floor(promedio * 100) / 100;
   });
   public totalCamaronesMovidos = computed(() => {
     const lista = this.cortes();
