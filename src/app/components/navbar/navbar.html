@@ -1,0 +1,41 @@
+<!-- 1. CABECERA MAESTRA (Logo RIVSON + Título) -->
+<div class="bg-dark text-white py-3 px-3 shadow-sm text-center">
+  <div class="d-flex align-items-center justify-content-center gap-2 mb-1">
+    <img 
+      src="/img/logo-rivson.png" 
+      alt="RIVSON • SIGAC" 
+      style="height: 40px; width: auto; border-radius: 8px; filter: drop-shadow(0px 2px 4px rgba(0,0,0,0.3));"
+    >
+    <h1 class="fw-bold fs-3 mb-0" style="letter-spacing: 1px;">RIVSON • SIGAC</h1>
+  </div>
+  <p class="text-light small mb-0" style="opacity: 0.85; font-size: 0.75rem;">
+    Sistema Integral de Gestión Acuícola y Campo
+  </p>
+</div>
+
+<!-- 2. NAVBAR DE NAVEGACIÓN GLOBAL -->
+<nav class="navbar bg-secondary py-2 px-1 shadow sticky-top">
+  <div class="container-fluid d-flex justify-content-around align-items-center p-0 flex-wrap gap-1">
+    
+    <!-- Botón Inicio / Dashboard -->
+    <a class="nav-link text-white fw-semibold px-2 py-1 rounded" routerLink="/" routerLinkActive="bg-dark active" [routerLinkActiveOptions]="{exact: true}" style="font-size: 0.75rem;">
+      🏠 Inicio
+    </a>
+
+    <!-- Piscinas -->
+    <a class="nav-link text-white fw-semibold px-2 py-1 rounded" routerLink="/piscinas" routerLinkActive="bg-dark active" style="font-size: 0.75rem;">
+      🗺️ Piscinas
+    </a>
+
+    <!-- Precría -->
+    <a class="nav-link text-light fw-semibold px-2 py-1 rounded" routerLink="/preparacion" routerLinkActive="bg-dark active" style="font-size: 0.75rem;">
+      🦐 Precría
+    </a>
+
+    <!-- Transferencias -->
+    <a class="nav-link text-light fw-semibold px-2 py-1 rounded" routerLink="/transferencias" routerLinkActive="bg-dark active" style="font-size: 0.75rem;">
+      🔀 Transf.
+    </a>
+
+  </div>
+</nav>

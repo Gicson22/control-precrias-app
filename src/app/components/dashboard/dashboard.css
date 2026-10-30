@@ -1,0 +1,55 @@
+:host {
+  display: block;
+  min-height: 100vh;
+  /* Fondo con una foto real de alta mar/agua cristalina y olas en movimiento, con un filtro azul corporativo elegante */
+  background: linear-gradient(180deg, rgba(3, 105, 161, 0.75) 0%, rgba(8, 47, 73, 0.85) 100%), 
+              url('https://images.unsplash.com/photo-1507525428034-b723cf961d3e?q=80&w=1920&auto=format&fit=crop') no-repeat center center fixed;
+  background-size: cover;
+  padding: 1rem 0.5rem;
+}
+
+/* CONTENEDOR PRINCIPAL */
+.container {
+  max-width: 900px;
+}
+
+/* TÍTULOS Y TEXTOS NÍTICOS CON SOMBRA */
+h1 {
+  font-size: 1.6rem;
+  letter-spacing: -0.5px;
+  color: #ffffff !important;
+  text-shadow: 0 2px 6px rgba(0, 0, 0, 0.4);
+}
+
+.text-light {
+  color: #e0f2fe !important;
+  text-shadow: 0 1px 3px rgba(0, 0, 0, 0.3);
+}
+
+/* TARJETAS MODERNAS Y CON EFECTO DE CRISTAL (GLASSMORPHISM) */
+.card {
+  transition: all 0.25s ease-in-out;
+  border-radius: 14px;
+  background: rgba(255, 255, 255, 0.92);
+  backdrop-filter: blur(12px);
+  box-shadow: 0 8px 25px rgba(0, 0, 0, 0.25);
+  border: 1px solid rgba(255, 255, 255, 0.5);
+  min-height: 140px;
+  display: flex;
+  flex-direction: column;
+}
+
+/* EFECTO HOVER POTENTE */
+.card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 12px 30px rgba(14, 165, 233, 0.45);
+  border-color: #38bdf8;
+}
+
+/* BOTONES ESTÉTICOS */
+.btn-sm {
+  font-size: 0.75rem;
+  padding: 0.3rem 0.5rem;
+  border-radius: 6px;
+  font-weight: 600;
+}

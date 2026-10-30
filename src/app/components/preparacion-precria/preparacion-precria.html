@@ -1,0 +1,47 @@
+<div class="container py-5">
+  <div class="d-flex justify-content-between align-items-center mb-4">
+    <h2 class="fw-bold text-primary">🧪 Módulo de Preparación de Precría</h2>
+    <button class="btn btn-secondary" routerLink="/">⬅ Volver al Menú</button>
+  </div>
+
+  <!-- Parámetros de Cálculo con Desplegable por Código -->
+  <div class="card shadow-sm border-0 p-4 mb-4">
+    <h5 class="card-title mb-3">Parámetros de Siembra (Protocolo Chuzos)</h5>
+    <div class="row g-3">
+      <div class="col-md-5">
+        <label class="form-label fw-semibold">Código de Piscina / Precría</label>
+        <select class="form-select" [(ngModel)]="piscinaSeleccionadaId">
+          <option *ngFor="let p of piscinas" [value]="p.id">
+            {{ p.codigo }}
+          </option>
+        </select>
+      </div>
+      <div class="col-md-5">
+        <label class="form-label fw-semibold">Cantidad de Larvas Programadas</label>
+        <input type="number" class="form-control" [(ngModel)]="animales">
+      </div>
+      <div class="col-md-2 d-flex align-items-end">
+        <button class="btn btn-primary w-100" (click)="calcularInsumos()">
+          {{ cargando ? 'Calculando...' : 'Calcular' }}
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Resultado del Cálculo -->
+  <div *ngIf="resultado" class="card shadow-sm border-0 bg-white p-4">
+    <h4 class="text-success fw-bold mb-3">📦 Requerimiento de Insumos para Bodega</h4>
+    <p><strong>Piscina:</strong> {{ resultado.piscina }} | <strong>Hectáreas:</strong> {{ resultado.hectareas }} ha |
+      <strong>Millones de Larvas:</strong> {{ resultado.millonesLarvas }}
+    </p>
+
+    <div class="row mt-4">
+      <div class="col-md-4 mb-3" *ngFor="let item of resultado.insumosRequeridos | keyvalue">
+        <div class="card border-0 shadow-sm p-3 bg-light text-center">
+          <span class="text-muted text-uppercase small">{{ item.key }}</span>
+          <h3 class="fw-bold text-dark mt-1">{{ item.value }}</h3>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

@@ -1,9 +1,9 @@
 import { Component, signal } from '@angular/core';
 import { RouterOutlet } from '@angular/router';
-import { ReporteTransferencia } from './components/reporte-transferencia/reporte-transferencia';
+import { Navbar } from './components/navbar/navbar';
 
 @Component({
-  imports: [ReporteTransferencia],
+  imports: [RouterOutlet, Navbar],
   selector: 'app-root',
   standalone: true,
   styleUrl: './app.css',

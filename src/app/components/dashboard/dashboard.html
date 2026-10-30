@@ -1,0 +1,63 @@
+<!-- Navbar Global con el Logo y el Botón de Inicio -->
+<!-- <app-navbar></app-navbar> -->
+
+<!-- Contenido del Dashboard (Cuadrícula 2x2) -->
+<div class="container py-3">
+  <div class="row g-2">
+    <!-- Card 1: Piscinas -->
+    <div class="col-6 col-md-3">
+      <div class="card h-100 shadow-sm border-0 text-center p-2">
+        <div class="fs-2 mb-1">🗺️</div>
+        <h6 class="fw-bold mb-1">Piscinas</h6>
+        <p class="text-muted small mb-2" style="font-size: 0.7rem; line-height: 1.1;">
+          Códigos y hectáreas.
+        </p>
+        <button class="btn btn-dark btn-sm w-100 mt-auto" routerLink="/piscinas">
+          Entrar
+        </button>
+      </div>
+    </div>
+
+    <!-- Card 2: Precría -->
+    <div class="col-6 col-md-3">
+      <div class="card h-100 shadow-sm border-0 text-center p-2">
+        <div class="fs-2 mb-1">🦐</div>
+        <h6 class="fw-bold mb-1">Precría</h6>
+        <p class="text-muted small mb-2" style="font-size: 0.7rem; line-height: 1.1;">
+          Cálculo de insumos.
+        </p>
+        <button class="btn btn-outline-primary btn-sm w-100 mt-auto" routerLink="/preparacion">
+          Entrar
+        </button>
+      </div>
+    </div>
+
+    <!-- Card 3: Muestreos -->
+    <div class="col-6 col-md-3">
+      <div class="card h-100 shadow-sm border-0 text-center p-2">
+        <div class="fs-2 mb-1">📈</div>
+        <h6 class="fw-bold mb-1">Muestreos</h6>
+        <p class="text-muted small mb-2" style="font-size: 0.7rem; line-height: 1.1;">
+          Pesajes y biomasa.
+        </p>
+        <button class="btn btn-outline-secondary btn-sm w-100 mt-auto" disabled>
+          Pronto
+        </button>
+      </div>
+    </div>
+
+    <!-- Card 4: Transferencias -->
+    <div class="col-6 col-md-3">
+      <div class="card h-100 shadow-sm border-0 text-center p-2">
+        <div class="fs-2 mb-1">🔀</div>
+        <h6 class="fw-bold mb-1">Transferencias</h6>
+        <p class="text-muted small mb-2" style="font-size: 0.7rem; line-height: 1.1;">
+          Traslados de lotes.
+        </p>
+        <button class="btn btn-outline-success btn-sm w-100 mt-auto" routerLink="/transferencias">
+          Entrar
+        </button>
+      </div>
+    </div>
+  </div>
+</div>
